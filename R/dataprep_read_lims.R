@@ -8,7 +8,7 @@ library(skimr)
 library(parsnip)
 library(data.table)
 library(Hmisc)
-library(qs2)
+# library(qs2)
 
 limsd <- "~/Dropbox/projects/lims"
 telnet_d <- "~/Dropbox/projects/telnet_auto"
@@ -211,5 +211,5 @@ work1 <- function(in_file) {
 
 work1("~/Library/CloudStorage/Dropbox/projects/telnet_auto/away_20260424.txt") 
 
-readRDS("data/processed/away_20260424.rds") |> str(max.level = 1)           
+# readRDS("data/processed/away_20260424.rds") |> str(max.level = 1)           
 
