@@ -3,3 +3,15 @@
 .RData
 .Ruserdata
 .positai
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Data outputs
+data/processed/
+*.rds
+
+# Temporary files
+*.tmp
+*.log
