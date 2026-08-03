@@ -9,9 +9,9 @@ library(parsnip)
 library(data.table)
 library(Hmisc)
 # library(qs2)
+library(fs)
 
-limsd <- "~/Dropbox/projects/lims"
-telnet_d <- "~/Dropbox/projects/telnet_auto"
+limsd <- path("/Volumes", "LIMS_data", "lims")
  
 
 gp_locs <-
@@ -61,6 +61,8 @@ read_test_dict <- function(file) {
   dt
 }
 
+td <- read_test_dict(file.path(limsd, "searches", "searches", "lsdd20241027a.txt"))
+
 clean_names <- function(x) {
   x <- trimws(x)
   
@@ -79,6 +81,8 @@ clean_names <- function(x) {
   x
 }
 
+
+
 build_test_dict <- function(dt) {
   dict <- list()
   
@@ -96,6 +100,9 @@ build_test_dict <- function(dt) {
   
   dict
 }
+
+tda <- 
+  build_test_dict(td)
 
 
 get_test <- function(test){
@@ -202,14 +209,16 @@ work1 <- function(in_file) {
     str_replace(in_file1, "^.*\\/(.+)\\.txt", "\\1.rds")
 
   l1 |>
-    saveRDS(file = file.path("data", "processed", out_file))
+    saveRDS(file = path("/Volumes", "LIMS_data", "data", "processed", out_file))
 }            
 
 # inf1 <- normalizePath("~/Library/CloudStorage/Dropbox/projects/telnet_auto/hiaa20260306.txt")
 
   
-
-work1("~/Library/CloudStorage/Dropbox/projects/telnet_auto/away_20260424.txt") 
-
-# readRDS("data/processed/away_20260424.rds") |> str(max.level = 1)           
+  work1(path("/Volumes", "LIMS_data", "data", "a1a220251004.txt"))
+  
+ #  w1 <- 
+ #    read_rds(path("/Volumes", "LIMS_data", "data", "processed", "a1a220251004.rds"))
+ # 
+ # readRDS("data/processed/away_20260424.rds") |> str(max.level = 1)           
 
